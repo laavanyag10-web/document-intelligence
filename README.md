@@ -2,6 +2,11 @@
 
 An end-to-end platform for uploading invoices and contracts (`PDF`, `JPG`, `PNG`), extracting text via direct PDF parsing or OpenCV + pure-Python OCR, classifying document types, extracting structured fields and summaries with spaCy + regex, and tracking results and KPIs on a role-based React dashboard.
 
+## Live Deployment (Railway)
+
+- **Web Dashboard:** https://client-production-cfbc1213.up.railway.app
+- **API Gateway & Swagger Docs:** https://backend-production-d76695e4.up.railway.app/docs
+
 ---
 
 ## Key Capabilities
