@@ -39,7 +39,11 @@ async function loadAppliedMigrations(client: DbClient): Promise<Set<string>> {
       return new Set(existingRows.map((row) => row.filename));
     } catch (err) {
       const msg = err instanceof Error ? err.message : "";
-      if (/no such table/i.test(msg)) {
+      const code =
+        typeof err === "object" && err !== null && "code" in err
+          ? String((err as { code?: unknown }).code)
+          : "";
+      if (code === "42P01" || /no such table|does not exist/i.test(msg)) {
         await ensureMigrationHistoryTable(client);
         const existingRows = await client.all<{ filename: string }>(
           "SELECT filename FROM MigrationHistory"
