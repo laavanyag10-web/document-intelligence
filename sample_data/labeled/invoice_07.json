@@ -1,0 +1,15 @@
+{
+  "file": "sample_data/invoices/invoice_07.pdf",
+  "document_type": "Invoice",
+  "fields": {
+    "invoice_number": "INV-2026-1007",
+    "invoice_date": "2026-11-15",
+    "due_date": "2026-12-15",
+    "vendor": "Quantum Data Analytics Ltd.",
+    "customer": "Pacific Energy Corp",
+    "subtotal": "3200.00",
+    "tax": "256.00",
+    "total": "3456.00",
+    "currency": "USD"
+  }
+}

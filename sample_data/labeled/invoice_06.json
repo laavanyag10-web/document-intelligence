@@ -1,0 +1,15 @@
+{
+  "file": "sample_data/invoices/invoice_06.pdf",
+  "document_type": "Invoice",
+  "fields": {
+    "invoice_number": "INV-2026-1006",
+    "invoice_date": "2026-11-12",
+    "due_date": "2026-12-12",
+    "vendor": "Harbor Creative Studio",
+    "customer": "Meridian Media Group",
+    "subtotal": "2200.00",
+    "tax": "440.00",
+    "total": "2640.00",
+    "currency": "GBP"
+  }
+}

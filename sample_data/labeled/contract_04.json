@@ -1,0 +1,12 @@
+{
+  "file": "sample_data/contracts/contract_04.pdf",
+  "document_type": "Contract",
+  "fields": {
+    "parties": "Vertex Security Solutions; Summit Health Network",
+    "effective_date": "2026-07-01",
+    "expiry_date": "2027-06-30",
+    "payment_terms": "Monthly billing due Net 30 days",
+    "termination_clause": "Termination requires 45 days written notice or immediate termination for regulatory breach.",
+    "governing_law": "State of California"
+  }
+}

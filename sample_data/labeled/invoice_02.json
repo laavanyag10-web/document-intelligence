@@ -1,0 +1,15 @@
+{
+  "file": "sample_data/invoices/invoice_02.pdf",
+  "document_type": "Invoice",
+  "fields": {
+    "invoice_number": "INV-2026-1002",
+    "invoice_date": "2026-11-03",
+    "due_date": "2026-12-03",
+    "vendor": "BluePeak Logistics LLC",
+    "customer": "Horizon Manufacturing Co.",
+    "subtotal": "875.00",
+    "tax": "70.00",
+    "total": "945.00",
+    "currency": "USD"
+  }
+}

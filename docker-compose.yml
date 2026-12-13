@@ -1,0 +1,157 @@
+services:
+  auth-service:
+    build:
+      context: .
+      dockerfile: services/auth-service/Dockerfile
+    environment:
+      NODE_ENV: production
+      HOST: 0.0.0.0
+      AUTH_SERVICE_PORT: 5001
+      CLIENT_ORIGIN: ${CLIENT_ORIGIN:-http://localhost:8080}
+      DB_PROVIDER: ${DB_PROVIDER:-sqlite}
+      SQLITE_DB_PATH: /app/database/docintel.db
+      DATABASE_URL: ${DATABASE_URL:-}
+      PGSSL: ${PGSSL:-false}
+      JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET (32+ chars)}
+      JWT_ISSUER: ${JWT_ISSUER:-docintel-auth}
+      JWT_AUDIENCE: ${JWT_AUDIENCE:-docintel-platform}
+      JWT_ACCESS_EXPIRY: ${JWT_ACCESS_EXPIRY:-15m}
+      JWT_REFRESH_EXPIRY_DAYS: ${JWT_REFRESH_EXPIRY_DAYS:-7}
+    volumes:
+      - docintel_db:/app/database
+    networks:
+      - internal
+    restart: unless-stopped
+
+  processing-service:
+    build:
+      context: .
+      dockerfile: services/processing-service/Dockerfile
+    environment:
+      STORAGE_PROVIDER: ${STORAGE_PROVIDER:-local}
+      STORAGE_LOCAL_DIR: /app/storage/uploads
+      AZURE_STORAGE_CONNECTION_STRING: ${AZURE_STORAGE_CONNECTION_STRING:-}
+      AZURE_STORAGE_CONTAINER: ${AZURE_STORAGE_CONTAINER:-documents}
+      SAMPLE_DATA_DIR: /app/sample_data
+    volumes:
+      - docintel_uploads:/app/storage/uploads
+    # Internal network only: never publish ports externally
+    networks:
+      - internal
+    restart: unless-stopped
+
+  document-service:
+    build:
+      context: .
+      dockerfile: services/document-service/Dockerfile
+    environment:
+      NODE_ENV: production
+      HOST: 0.0.0.0
+      DOCUMENT_SERVICE_PORT: 5002
+      CLIENT_ORIGIN: ${CLIENT_ORIGIN:-http://localhost:8080}
+      DB_PROVIDER: ${DB_PROVIDER:-sqlite}
+      SQLITE_DB_PATH: /app/database/docintel.db
+      DATABASE_URL: ${DATABASE_URL:-}
+      PGSSL: ${PGSSL:-false}
+      STORAGE_PROVIDER: ${STORAGE_PROVIDER:-local}
+      STORAGE_LOCAL_DIR: /app/storage/uploads
+      AZURE_STORAGE_CONNECTION_STRING: ${AZURE_STORAGE_CONNECTION_STRING:-}
+      AZURE_STORAGE_CONTAINER: ${AZURE_STORAGE_CONTAINER:-documents}
+      MAX_UPLOAD_SIZE_MB: ${MAX_UPLOAD_SIZE_MB:-10}
+      JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET (32+ chars)}
+      JWT_ISSUER: ${JWT_ISSUER:-docintel-auth}
+      JWT_AUDIENCE: ${JWT_AUDIENCE:-docintel-platform}
+      PROCESSING_SERVICE_URL: http://processing-service:8000
+      WORKER_POLL_INTERVAL_MS: ${WORKER_POLL_INTERVAL_MS:-1000}
+      WORKER_RETRY_BASE_DELAY_MS: ${WORKER_RETRY_BASE_DELAY_MS:-1000}
+      WORKER_MAX_RETRIES: ${WORKER_MAX_RETRIES:-3}
+    volumes:
+      - docintel_db:/app/database
+      - docintel_uploads:/app/storage/uploads
+    depends_on:
+      auth-service:
+        condition: service_healthy
+      processing-service:
+        condition: service_healthy
+    networks:
+      - internal
+    restart: unless-stopped
+
+  insights-service:
+    build:
+      context: .
+      dockerfile: services/insights-service/Dockerfile
+    environment:
+      NODE_ENV: production
+      HOST: 0.0.0.0
+      INSIGHTS_SERVICE_PORT: 5003
+      CLIENT_ORIGIN: ${CLIENT_ORIGIN:-http://localhost:8080}
+      DB_PROVIDER: ${DB_PROVIDER:-sqlite}
+      SQLITE_DB_PATH: /app/database/docintel.db
+      DATABASE_URL: ${DATABASE_URL:-}
+      PGSSL: ${PGSSL:-false}
+      JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET (32+ chars)}
+      JWT_ISSUER: ${JWT_ISSUER:-docintel-auth}
+      JWT_AUDIENCE: ${JWT_AUDIENCE:-docintel-platform}
+    volumes:
+      - docintel_db:/app/database
+    depends_on:
+      auth-service:
+        condition: service_healthy
+    networks:
+      - internal
+    restart: unless-stopped
+
+  gateway:
+    build:
+      context: .
+      dockerfile: services/gateway/Dockerfile
+    ports:
+      - "5000:5000"
+    environment:
+      NODE_ENV: production
+      HOST: 0.0.0.0
+      GATEWAY_PORT: 5000
+      CLIENT_ORIGIN: ${CLIENT_ORIGIN:-http://localhost:8080}
+      AUTH_SERVICE_URL: http://auth-service:5001
+      DOCUMENT_SERVICE_URL: http://document-service:5002
+      INSIGHTS_SERVICE_URL: http://insights-service:5003
+      JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET (32+ chars)}
+      JWT_ISSUER: ${JWT_ISSUER:-docintel-auth}
+      JWT_AUDIENCE: ${JWT_AUDIENCE:-docintel-platform}
+      RATE_LIMIT_WINDOW_MS: ${RATE_LIMIT_WINDOW_MS:-60000}
+      RATE_LIMIT_MAX: ${RATE_LIMIT_MAX:-120}
+      AUTH_RATE_LIMIT_MAX: ${AUTH_RATE_LIMIT_MAX:-20}
+    depends_on:
+      auth-service:
+        condition: service_healthy
+      document-service:
+        condition: service_healthy
+      insights-service:
+        condition: service_healthy
+    networks:
+      - internal
+    restart: unless-stopped
+
+  client:
+    build:
+      context: .
+      dockerfile: client/Dockerfile
+      args:
+        VITE_API_BASE_URL: ${VITE_API_BASE_URL:-http://localhost:5000}
+    ports:
+      - "8080:80"
+    depends_on:
+      gateway:
+        condition: service_healthy
+    networks:
+      - internal
+    restart: unless-stopped
+
+networks:
+  internal:
+    driver: bridge
+
+volumes:
+  docintel_db:
+  docintel_uploads:

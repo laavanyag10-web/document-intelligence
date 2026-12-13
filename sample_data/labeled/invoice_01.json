@@ -1,0 +1,15 @@
+{
+  "file": "sample_data/invoices/invoice_01.pdf",
+  "document_type": "Invoice",
+  "fields": {
+    "invoice_number": "INV-2026-1001",
+    "invoice_date": "2026-11-01",
+    "due_date": "2026-12-01",
+    "vendor": "Apex Cloud Systems Inc.",
+    "customer": "Northstar Retail Ltd.",
+    "subtotal": "1000.00",
+    "tax": "80.00",
+    "total": "1080.00",
+    "currency": "USD"
+  }
+}

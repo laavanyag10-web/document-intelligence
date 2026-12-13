@@ -1,0 +1,12 @@
+{
+  "file": "sample_data/contracts/contract_01.pdf",
+  "document_type": "Contract",
+  "fields": {
+    "parties": "Apex Cloud Systems Inc.; Northstar Retail Ltd.",
+    "effective_date": "2026-01-15",
+    "expiry_date": "2027-01-14",
+    "payment_terms": "Net 30 days from invoice receipt",
+    "termination_clause": "Either party may terminate for convenience with 30 days prior written notice.",
+    "governing_law": "State of Delaware"
+  }
+}

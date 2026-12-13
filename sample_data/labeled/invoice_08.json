@@ -1,0 +1,15 @@
+{
+  "file": "sample_data/invoices/invoice_08.png",
+  "document_type": "Invoice",
+  "fields": {
+    "invoice_number": "INV-2026-1008",
+    "invoice_date": "2026-11-18",
+    "due_date": "2026-12-02",
+    "vendor": "Cedar Grove Catering",
+    "customer": "Atlas FinTech Inc.",
+    "subtotal": "1000.00",
+    "tax": "80.00",
+    "total": "1080.00",
+    "currency": "USD"
+  }
+}

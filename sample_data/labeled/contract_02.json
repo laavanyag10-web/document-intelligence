@@ -1,0 +1,12 @@
+{
+  "file": "sample_data/contracts/contract_02.pdf",
+  "document_type": "Contract",
+  "fields": {
+    "parties": "Quantum Data Analytics Ltd.; Pacific Energy Corp",
+    "effective_date": "2026-03-01",
+    "expiry_date": "2028-02-29",
+    "payment_terms": "Annual prepayment within 15 days of invoice date",
+    "termination_clause": "Either party may terminate upon material breach uncured for 30 days after written notice.",
+    "governing_law": "State of New York"
+  }
+}

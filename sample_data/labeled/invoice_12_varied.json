@@ -1,0 +1,15 @@
+{
+  "file": "sample_data/invoices/invoice_12_varied.pdf",
+  "document_type": "Invoice",
+  "fields": {
+    "invoice_number": "ORN-2026-44",
+    "invoice_date": "2026-11-28",
+    "due_date": "2026-12-28",
+    "vendor": "Orion Engineering Partners",
+    "customer": "Summit Energy Holdings",
+    "subtotal": "2000.00",
+    "tax": "200.00",
+    "total": "2200.00",
+    "currency": "USD"
+  }
+}

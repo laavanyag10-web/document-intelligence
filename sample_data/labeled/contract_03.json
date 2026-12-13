@@ -1,0 +1,12 @@
+{
+  "file": "sample_data/contracts/contract_03.pdf",
+  "document_type": "Contract",
+  "fields": {
+    "parties": "BluePeak Logistics LLC; Horizon Manufacturing Co.",
+    "effective_date": "2026-05-01",
+    "expiry_date": "2027-04-30",
+    "payment_terms": "Net 45 days via ACH wire transfer",
+    "termination_clause": "Either party may terminate with 60 days advance written notice.",
+    "governing_law": "State of Illinois"
+  }
+}

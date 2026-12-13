@@ -1,0 +1,212 @@
+[
+  {
+    "file": "sample_data/invoices/invoice_01.pdf",
+    "document_type": "Invoice",
+    "fields": {
+      "invoice_number": "INV-2026-1001",
+      "invoice_date": "2026-11-01",
+      "due_date": "2026-12-01",
+      "vendor": "Apex Cloud Systems Inc.",
+      "customer": "Northstar Retail Ltd.",
+      "subtotal": "1000.00",
+      "tax": "80.00",
+      "total": "1080.00",
+      "currency": "USD"
+    }
+  },
+  {
+    "file": "sample_data/invoices/invoice_02.pdf",
+    "document_type": "Invoice",
+    "fields": {
+      "invoice_number": "INV-2026-1002",
+      "invoice_date": "2026-11-03",
+      "due_date": "2026-12-03",
+      "vendor": "BluePeak Logistics LLC",
+      "customer": "Horizon Manufacturing Co.",
+      "subtotal": "875.00",
+      "tax": "70.00",
+      "total": "945.00",
+      "currency": "USD"
+    }
+  },
+  {
+    "file": "sample_data/invoices/invoice_03.pdf",
+    "document_type": "Invoice",
+    "fields": {
+      "invoice_number": "INV-2026-1003",
+      "invoice_date": "2026-11-05",
+      "due_date": "2026-12-05",
+      "vendor": "Vertex Security Solutions",
+      "customer": "Summit Health Network",
+      "subtotal": "2100.00",
+      "tax": "168.00",
+      "total": "2268.00",
+      "currency": "USD"
+    }
+  },
+  {
+    "file": "sample_data/invoices/invoice_04.pdf",
+    "document_type": "Invoice",
+    "fields": {
+      "invoice_number": "INV-2026-1004",
+      "invoice_date": "2026-11-08",
+      "due_date": "2026-12-08",
+      "vendor": "EuroTech Consulting GmbH",
+      "customer": "Alpine Mobility AG",
+      "subtotal": "2000.00",
+      "tax": "380.00",
+      "total": "2380.00",
+      "currency": "EUR"
+    }
+  },
+  {
+    "file": "sample_data/invoices/invoice_05.pdf",
+    "document_type": "Invoice",
+    "fields": {
+      "invoice_number": "INV-2026-1005",
+      "invoice_date": "2026-11-10",
+      "due_date": "2026-11-25",
+      "vendor": "Silverline Office Supplies",
+      "customer": "BrightPath Academy",
+      "subtotal": "2400.00",
+      "tax": "192.00",
+      "total": "2592.00",
+      "currency": "USD"
+    }
+  },
+  {
+    "file": "sample_data/invoices/invoice_06.pdf",
+    "document_type": "Invoice",
+    "fields": {
+      "invoice_number": "INV-2026-1006",
+      "invoice_date": "2026-11-12",
+      "due_date": "2026-12-12",
+      "vendor": "Harbor Creative Studio",
+      "customer": "Meridian Media Group",
+      "subtotal": "2200.00",
+      "tax": "440.00",
+      "total": "2640.00",
+      "currency": "GBP"
+    }
+  },
+  {
+    "file": "sample_data/invoices/invoice_07.pdf",
+    "document_type": "Invoice",
+    "fields": {
+      "invoice_number": "INV-2026-1007",
+      "invoice_date": "2026-11-15",
+      "due_date": "2026-12-15",
+      "vendor": "Quantum Data Analytics Ltd.",
+      "customer": "Pacific Energy Corp",
+      "subtotal": "3200.00",
+      "tax": "256.00",
+      "total": "3456.00",
+      "currency": "USD"
+    }
+  },
+  {
+    "file": "sample_data/invoices/invoice_08.png",
+    "document_type": "Invoice",
+    "fields": {
+      "invoice_number": "INV-2026-1008",
+      "invoice_date": "2026-11-18",
+      "due_date": "2026-12-02",
+      "vendor": "Cedar Grove Catering",
+      "customer": "Atlas FinTech Inc.",
+      "subtotal": "1000.00",
+      "tax": "80.00",
+      "total": "1080.00",
+      "currency": "USD"
+    }
+  },
+  {
+    "file": "sample_data/invoices/invoice_09.png",
+    "document_type": "Invoice",
+    "fields": {
+      "invoice_number": "INV-2026-1009",
+      "invoice_date": "2026-11-20",
+      "due_date": "2026-12-20",
+      "vendor": "Metro Fleet Maintenance",
+      "customer": "Rapid Parcel Delivery",
+      "subtotal": "1100.00",
+      "tax": "88.00",
+      "total": "1188.00",
+      "currency": "USD"
+    }
+  },
+  {
+    "file": "sample_data/invoices/invoice_10.png",
+    "document_type": "Invoice",
+    "fields": {
+      "invoice_number": "INV-2026-1010",
+      "invoice_date": "2026-11-22",
+      "due_date": "2026-12-22",
+      "vendor": "Pioneer Hardware Works",
+      "customer": "Evergreen Robotics",
+      "subtotal": "400.00",
+      "tax": "32.00",
+      "total": "432.00",
+      "currency": "USD"
+    }
+  },
+  {
+    "file": "sample_data/contracts/contract_01.pdf",
+    "document_type": "Contract",
+    "fields": {
+      "parties": "Apex Cloud Systems Inc.; Northstar Retail Ltd.",
+      "effective_date": "2026-01-15",
+      "expiry_date": "2027-01-14",
+      "payment_terms": "Net 30 days from invoice receipt",
+      "termination_clause": "Either party may terminate for convenience with 30 days prior written notice.",
+      "governing_law": "State of Delaware"
+    }
+  },
+  {
+    "file": "sample_data/contracts/contract_02.pdf",
+    "document_type": "Contract",
+    "fields": {
+      "parties": "Quantum Data Analytics Ltd.; Pacific Energy Corp",
+      "effective_date": "2026-03-01",
+      "expiry_date": "2028-02-29",
+      "payment_terms": "Annual prepayment within 15 days of invoice date",
+      "termination_clause": "Either party may terminate upon material breach uncured for 30 days after written notice.",
+      "governing_law": "State of New York"
+    }
+  },
+  {
+    "file": "sample_data/contracts/contract_03.pdf",
+    "document_type": "Contract",
+    "fields": {
+      "parties": "BluePeak Logistics LLC; Horizon Manufacturing Co.",
+      "effective_date": "2026-05-01",
+      "expiry_date": "2027-04-30",
+      "payment_terms": "Net 45 days via ACH wire transfer",
+      "termination_clause": "Either party may terminate with 60 days advance written notice.",
+      "governing_law": "State of Illinois"
+    }
+  },
+  {
+    "file": "sample_data/contracts/contract_04.pdf",
+    "document_type": "Contract",
+    "fields": {
+      "parties": "Vertex Security Solutions; Summit Health Network",
+      "effective_date": "2026-07-01",
+      "expiry_date": "2027-06-30",
+      "payment_terms": "Monthly billing due Net 30 days",
+      "termination_clause": "Termination requires 45 days written notice or immediate termination for regulatory breach.",
+      "governing_law": "State of California"
+    }
+  },
+  {
+    "file": "sample_data/contracts/contract_05.pdf",
+    "document_type": "Contract",
+    "fields": {
+      "parties": "EuroTech Consulting GmbH; Alpine Mobility AG",
+      "effective_date": "2026-09-01",
+      "expiry_date": "2027-08-31",
+      "payment_terms": "Net 30 days in EUR upon milestone acceptance",
+      "termination_clause": "Either party may terminate this Agreement upon 30 days written notice.",
+      "governing_law": "Laws of Germany"
+    }
+  }
+]

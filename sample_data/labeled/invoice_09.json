@@ -1,0 +1,15 @@
+{
+  "file": "sample_data/invoices/invoice_09.png",
+  "document_type": "Invoice",
+  "fields": {
+    "invoice_number": "INV-2026-1009",
+    "invoice_date": "2026-11-20",
+    "due_date": "2026-12-20",
+    "vendor": "Metro Fleet Maintenance",
+    "customer": "Rapid Parcel Delivery",
+    "subtotal": "1100.00",
+    "tax": "88.00",
+    "total": "1188.00",
+    "currency": "USD"
+  }
+}

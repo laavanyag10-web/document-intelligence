@@ -1,0 +1,15 @@
+{
+  "file": "sample_data/invoices/invoice_03.pdf",
+  "document_type": "Invoice",
+  "fields": {
+    "invoice_number": "INV-2026-1003",
+    "invoice_date": "2026-11-05",
+    "due_date": "2026-12-05",
+    "vendor": "Vertex Security Solutions",
+    "customer": "Summit Health Network",
+    "subtotal": "2100.00",
+    "tax": "168.00",
+    "total": "2268.00",
+    "currency": "USD"
+  }
+}

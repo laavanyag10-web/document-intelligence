@@ -1,0 +1,12 @@
+{
+  "file": "sample_data/contracts/contract_05.pdf",
+  "document_type": "Contract",
+  "fields": {
+    "parties": "EuroTech Consulting GmbH; Alpine Mobility AG",
+    "effective_date": "2026-09-01",
+    "expiry_date": "2027-08-31",
+    "payment_terms": "Net 30 days in EUR upon milestone acceptance",
+    "termination_clause": "Either party may terminate this Agreement upon 30 days written notice.",
+    "governing_law": "Laws of Germany"
+  }
+}

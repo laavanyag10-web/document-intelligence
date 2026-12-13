@@ -1,0 +1,12 @@
+{
+  "file": "sample_data/contracts/contract_06_varied.pdf",
+  "document_type": "Contract",
+  "fields": {
+    "parties": "Polaris Tech Inc.; Delta Retail Group",
+    "effective_date": "2026-03-10",
+    "expiry_date": "2027-03-09",
+    "payment_terms": "45 days of receipt of undisputed invoice",
+    "termination_clause": "Either party may cancel for convenience upon 60 days prior written notice.",
+    "governing_law": "England and Wales"
+  }
+}

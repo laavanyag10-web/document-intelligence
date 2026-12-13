@@ -1,0 +1,15 @@
+{
+  "file": "sample_data/invoices/invoice_11_skewed.png",
+  "document_type": "Invoice",
+  "fields": {
+    "invoice_number": "NMB-8841",
+    "invoice_date": "2026-11-14",
+    "due_date": "2026-12-14",
+    "vendor": "Nimbus Logistics Corp",
+    "customer": "Beacon Warehousing LLC",
+    "subtotal": "1250.00",
+    "tax": "100.00",
+    "total": "1350.00",
+    "currency": "USD"
+  }
+}

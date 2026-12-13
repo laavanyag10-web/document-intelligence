@@ -1,0 +1,15 @@
+{
+  "file": "sample_data/invoices/invoice_10.png",
+  "document_type": "Invoice",
+  "fields": {
+    "invoice_number": "INV-2026-1010",
+    "invoice_date": "2026-11-22",
+    "due_date": "2026-12-22",
+    "vendor": "Pioneer Hardware Works",
+    "customer": "Evergreen Robotics",
+    "subtotal": "400.00",
+    "tax": "32.00",
+    "total": "432.00",
+    "currency": "USD"
+  }
+}
