@@ -95,3 +95,29 @@ def test_contract_extraction_and_extractive_summary() -> None:
 
     summary = summarize_document("Contract", text, fields)
     assert 2 <= len(summary.splitlines()) <= 5
+
+
+def test_wrapped_ocr_other_document_summary_joins_broken_lines() -> None:
+    text = (
+        "Vellore Institute of Technology\n"
+        "School of Electronics Engineering\n"
+        "Control System BECE302L\n"
+        "1. a) The human eye has a biological control system that varies the\n"
+        "pupil diameter to\n"
+        "maintain constant light intensity to the retina.\n"
+        "As the light intensity increases, the\n"
+        "optical nerve sends a signal to the brain, which commands internal eye muscles to\n"
+        "decrease the pupil's eye diameter.\n"
+        "b) A Segway Personal Transporter is a two-wheeled vehicle in which the\n"
+        "human operator stands vertically on a platform.\n\n"
+        "2. Find the transfer function of the mechanical translational system as shown in Fig. 2.\n"
+        "3. Evaluate the closed loop transfer function for the feedback control system.\n\n"
+        "4. Determine the stability of the feedback control system using Routh Hurwitz criteria.\n"
+        "5. Evaluate the controllability and observability of the state space control system model."
+    )
+    summary = summarize_document("Other", text, [])
+    lines = summary.splitlines()
+    assert 3 <= len(lines) <= 5
+    for line in lines:
+        assert not line.endswith((" the", " to", " a", " of")), f"Truncated summary line: {line}"
+    assert "varies the pupil diameter to maintain constant light intensity to the retina." in summary
