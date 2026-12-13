@@ -5,6 +5,7 @@ import {
   ProcessingOutput,
   TransientProcessingError
 } from "../domain/jobs";
+import { StorageProvider } from "../domain/storage";
 
 interface RawProcessResponse {
   document_type: DocumentType;
@@ -32,12 +33,24 @@ export class HttpProcessingClient implements ProcessingClient {
 
   constructor(
     baseUrl: string,
-    private readonly timeoutMs: number = 60_000
+    private readonly timeoutMs: number = 60_000,
+    private readonly storage?: StorageProvider,
+    private readonly sendFileBytes: boolean = false
   ) {
     this.baseUrl = baseUrl.replace(/\/+$/, "");
   }
 
   async processDocument(documentId: string, storagePath: string): Promise<ProcessingOutput> {
+    let fileContentBase64: string | undefined;
+    if (this.sendFileBytes && this.storage) {
+      const stream = await this.storage.openReadStream(storagePath);
+      const chunks: Buffer[] = [];
+      for await (const chunk of stream) {
+        chunks.push(Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk));
+      }
+      fileContentBase64 = Buffer.concat(chunks).toString("base64");
+    }
+
     let response: Response;
     try {
       response = await fetch(`${this.baseUrl}/process`, {
@@ -45,7 +58,8 @@ export class HttpProcessingClient implements ProcessingClient {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           document_id: documentId,
-          storage_path: storagePath
+          storage_path: storagePath,
+          ...(fileContentBase64 ? { file_content_base64: fileContentBase64 } : {})
         }),
         signal: AbortSignal.timeout(this.timeoutMs)
       });

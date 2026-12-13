@@ -80,7 +80,9 @@ export function createDocumentRuntime(
     deps?.processingClient ??
     new HttpProcessingClient(
       config.processingServiceUrl || "http://127.0.0.1:8000",
-      config.processingTimeoutMs ?? 60_000
+      config.processingTimeoutMs ?? 60_000,
+      storage,
+      Boolean(config.processingSendFileBytes)
     );
 
   const documentService = new DocumentService({

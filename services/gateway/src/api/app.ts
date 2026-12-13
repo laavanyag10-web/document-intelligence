@@ -31,6 +31,7 @@ function createServiceProxy(pathPrefix: string, target: string) {
 /** Creates the configured API gateway Express application. */
 export function createApp(config: ServiceConfig): express.Express {
   const app = express();
+  app.set("trust proxy", 1);
   const jwtVerifier = new JwtVerifier(config.jwtSecret, config.jwtIssuer, config.jwtAudience);
   const apiLimiter = createApiRateLimiter(config);
   const authLimiter = createAuthRateLimiter(config);

@@ -23,6 +23,7 @@ export interface ServiceConfig {
   previewSigningSecret: string;
   previewUrlTtlSeconds: number;
   processingServiceUrl?: string;
+  processingSendFileBytes?: boolean;
   workerPollIntervalMs?: number;
   workerRetryBaseDelayMs?: number;
   workerMaxRetries?: number;
@@ -73,6 +74,7 @@ export function loadConfig(): ServiceConfig {
     previewSigningSecret,
     previewUrlTtlSeconds: Number(process.env.PREVIEW_URL_TTL_SECONDS || 300),
     processingServiceUrl: process.env.PROCESSING_SERVICE_URL || "http://127.0.0.1:8000",
+    processingSendFileBytes: process.env.PROCESSING_SEND_FILE_BYTES === "true",
     workerPollIntervalMs: Number(process.env.WORKER_POLL_INTERVAL_MS || 1000),
     workerRetryBaseDelayMs: Number(process.env.WORKER_RETRY_BASE_DELAY_MS || 1000),
     workerMaxRetries: Number(process.env.WORKER_MAX_RETRIES || 3),

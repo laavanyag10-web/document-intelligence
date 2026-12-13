@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import base64
+import binascii
 import tempfile
 import time
 from collections.abc import Iterator
@@ -66,7 +68,19 @@ def open_document_file(
     settings: Settings,
     blob_service_client: Any = None,
 ) -> Iterator[Path]:
-    """Yield a readable local path, downloading from Azure Blob Storage if configured."""
+    """Yield a readable local path from inline bytes, Azure Blob Storage, or local disk."""
+    if request.file_content_base64:
+        raw_name = _sanitize_blob_path(request.storage_path or "upload.pdf")
+        try:
+            payload = base64.b64decode(request.file_content_base64, validate=True)
+        except (binascii.Error, ValueError) as exc:
+            raise ValueError("Invalid base64 file_content_base64 payload") from exc
+        with tempfile.TemporaryDirectory(prefix="docintel-inline-") as tmp_dir:
+            local_path = Path(tmp_dir) / Path(raw_name).name
+            local_path.write_bytes(payload)
+            yield local_path
+        return
+
     if request.file_path or not (request.storage_path and settings.use_azure_storage()):
         yield resolve_safe_document_path(request, settings)
         return

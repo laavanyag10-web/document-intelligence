@@ -28,6 +28,7 @@ COPY --from=builder /app/node_modules ./node_modules
 COPY --from=builder /app/database/package.json ./database/
 COPY --from=builder /app/database/dist ./database/dist
 COPY --from=builder /app/database/migrations ./database/migrations
+COPY --from=builder /app/database/migrations_pg ./database/migrations_pg
 COPY --from=builder /app/services/auth-service/package.json ./services/auth-service/
 COPY --from=builder /app/services/auth-service/dist ./services/auth-service/dist
 

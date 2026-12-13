@@ -19,11 +19,15 @@ class ProcessRequest(BaseModel):
         default=None,
         description="Absolute or repo-relative path inside allowed storage or sample directories",
     )
+    file_content_base64: Optional[str] = Field(
+        default=None,
+        description="Optional base64-encoded file bytes for cross-container processing without shared disk",
+    )
 
     @model_validator(mode="after")
     def validate_target_present(self) -> "ProcessRequest":
-        if not self.storage_path and not self.file_path:
-            raise ValueError("Either 'storage_path' or 'file_path' must be provided")
+        if not self.storage_path and not self.file_path and not self.file_content_base64:
+            raise ValueError("Either 'storage_path', 'file_path', or 'file_content_base64' must be provided")
         return self
 
 

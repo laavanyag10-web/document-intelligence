@@ -119,3 +119,23 @@ def test_pipeline_processes_azure_blob_end_to_end() -> None:
     fields_map = {f.field_key: f.field_value for f in res.fields}
     assert fields_map["invoice_number"] == "INV-2026-8842"
     assert fields_map["total"] == "1080.00"
+
+
+def test_pipeline_processes_inline_base64_payload() -> None:
+    import base64
+
+    pdf_bytes = _make_sample_pdf_bytes()
+    settings = Settings(storage_provider="local")
+    pipeline = ProcessingPipeline(settings=settings)
+
+    res = pipeline.run(
+        ProcessRequest(
+            document_id="doc-inline-1",
+            storage_path="inline-inv.pdf",
+            file_content_base64=base64.b64encode(pdf_bytes).decode("ascii"),
+        )
+    )
+    assert res.document_type == "Invoice"
+    fields_map = {f.field_key: f.field_value for f in res.fields}
+    assert fields_map["invoice_number"] == "INV-2026-8842"
+    assert fields_map["total"] == "1080.00"
